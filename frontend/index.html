@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Rihla — audio-gid</title>
+  <meta name="description" content="Rihla — O‘zbekiston obidalari bo‘yicha ko‘p tilli audio-gid" />
+  <meta name="theme-color" content="#F5EFE4" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon.svg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Viloyat orqa foni (ikki qatlam — silliq almashish uchun) -->
+    <div class="bg" id="bg" aria-hidden="true">
+      <div class="bg-img" id="bgA"></div>
+      <div class="bg-img" id="bgB"></div>
+      <div class="bg-shade"></div>
+    </div>
+    <!-- Yuqori panel -->
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 2l3.5 6.2L26 6l-2.2 6.5L30 16l-6.2 3.5L26 26l-6.5-2.2L16 30l-3.5-6.2L6 26l2.2-6.5L2 16l6.2-3.5L6 6l6.5 2.2z" />
+          <circle cx="16" cy="16" r="4.2" />
+        </svg>
+        <span class="brand-name">Rihla</span>
+      </div>
+      <div class="top-actions">
+        <span class="pill pill-offline" id="offlinePill" hidden>
+          <span class="dot"></span><span data-i18n="offline"></span>
+        </span>
+        <button class="lang-btn" id="langBtn" aria-label="Til">
+          <span id="langLabel">UZ</span>
+          <svg viewBox="0 0 24 24" width="14" height="14"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="view" class="view"></main>
+
+    <!-- Mini pleyer -->
+    <button class="mini" id="mini" hidden>
+      <div class="mini-art" id="miniArt"></div>
+      <div class="mini-meta">
+        <div class="mini-title" id="miniTitle"></div>
+        <div class="mini-bar"><span id="miniProg"></span></div>
+      </div>
+      <span class="mini-play" id="miniPlay" role="button" aria-label="Play"></span>
+    </button>
+
+    <!-- Pastki navigatsiya -->
+    <nav class="tabbar">
+      <button class="tab is-active" data-tab="discover">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>
+        <span data-i18n="tabDiscover"></span>
+      </button>
+      <button class="tab" data-tab="food">
+        <svg viewBox="0 0 24 24"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.2 1.2-3.5 3.6-3.5 7v3H17"/></svg>
+        <span data-i18n="food"></span>
+      </button>
+      <button class="tab" data-tab="hotels">
+        <svg viewBox="0 0 24 24"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/></svg>
+        <span data-i18n="hotels"></span>
+      </button>
+      <button class="tab" data-tab="favorites">
+        <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+        <span data-i18n="saved"></span>
+        <i class="badge" id="favBadge" hidden></i>
+      </button>
+      <button class="tab" data-tab="settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        <span data-i18n="settings"></span>
+      </button>
+    </nav>
+
+    <!-- Pleyer (to'liq ekran) -->
+    <section class="player" id="player" aria-hidden="true">
+      <div class="player-scroll">
+        <div class="player-hero" id="pHero">
+          <button class="icon-btn glass" id="pClose" aria-label="Yopish">
+            <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <button class="icon-btn glass heart" id="pFav" aria-label="Sevimli">
+            <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+          </button>
+        </div>
+
+        <div class="player-body">
+          <div class="p-eyebrow" id="pCity"></div>
+          <h1 class="p-title" id="pTitle"></h1>
+
+          <div class="seg" id="pLang" role="tablist">
+            <button data-lang="uz">O‘zbek</button>
+            <button data-lang="en">English</button>
+            <button data-lang="ru">Русский</button>
+          </div>
+
+          <div class="wave" id="wave" aria-label="Seek"></div>
+          <div class="times"><span id="tCur">0:00</span><span class="src-note" id="srcNote"></span><span id="tDur">0:00</span></div>
+
+          <div class="controls">
+            <button class="ctl" id="back15" aria-label="-15s">
+              <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>
+              <small>15</small>
+            </button>
+            <button class="play" id="pPlay" aria-label="Play"></button>
+            <button class="ctl" id="fwd15" aria-label="+15s">
+              <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4h-4"/></svg>
+              <small>15</small>
+            </button>
+          </div>
+
+          <button class="dir-btn ghost" id="pDir" type="button">
+            <svg viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>
+            <span data-i18n="directionsHere"></span>
+          </button>
+          <div class="near-row" id="pNear"></div>
+
+          <h3 class="p-sub" data-i18n="mapTitle"></h3>
+          <div class="map-card" id="pMap"></div>
+
+          <h3 class="p-sub" data-i18n="about"></h3>
+          <p class="p-text" id="pText"></p>
+
+          <h3 class="p-sub" data-i18n="next"></h3>
+          <div class="next" id="pNext"></div>
+          <p class="credit" id="pCredit"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Til tanlash -->
+    <div class="sheet-backdrop" id="langSheet" hidden>
+      <div class="sheet">
+        <div class="sheet-grip"></div>
+        <h3 data-i18n="chooseLang"></h3>
+        <button class="sheet-opt" data-lang="uz"><b>O‘zbek</b><span>UZ</span></button>
+        <button class="sheet-opt" data-lang="en"><b>English</b><span>EN</span></button>
+        <button class="sheet-opt" data-lang="ru"><b>Русский</b><span>RU</span></button>
+      </div>
+    </div>
+
+    <!-- Ilova ichidagi xarita va marshrut (2GIS) -->
+    <section class="mapview" id="mapView" aria-hidden="true">
+      <div class="mv-map" id="mvMap"></div>
+      <button class="mv-back" id="mvClose" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <div class="mv-sheet">
+        <div class="mv-grip"></div>
+        <div class="mv-title" id="mvTitle"></div>
+        <div class="seg seg-set mv-seg" id="mvMode" hidden>
+          <button data-mode="walk" class="is-active" data-i18n="mvWalk"></button>
+          <button data-mode="car" data-i18n="mvCar"></button>
+        </div>
+        <div class="mv-info" id="mvInfo"></div>
+        <div class="mv-list" id="mvList"></div>
+      </div>
+    </section>
+
+    <!-- Kirish / ro'yxatdan o'tish -->
+    <section class="auth" id="auth" hidden aria-label="Auth"></section>
+
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
